@@ -1,0 +1,12 @@
+{
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+  "python.analysis.extraPaths": ["."],
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
+  "editor.rulers": [100],
+  "search.exclude": { "data/raw/**": true, "mlruns/**": true }
+}

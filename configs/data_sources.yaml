@@ -1,0 +1,75 @@
+# Pulse / M0 acquisition audit (PRD section 02).
+# Status column is filled in by the audit, not asserted here. Nothing below is
+# a verified license grant.
+
+research_window:
+  target_start: 2021-11-27
+  target_end: 2026-11-26
+  note: >
+    Lock the actual available end date before modeling. An earlier cutoff or a
+    shorter common history is disclosed as such and never represented as five
+    years.
+
+gate:
+  usable_eligible_symbol_minutes: 0.95
+  applies_to: chosen feature tier only, with exclusions logged by reason
+
+probe_plan:
+  stage_1: 5 tickers x 5 sessions, including at least one volatile and one quiet day
+  stage_2: 20 tickers x full available history, only if stage 1 passes
+  cross_check: compare timestamps and aggregates against a second source where permitted
+
+sources:
+  - id: syncster
+    url: https://huggingface.co/datasets/syncster-data/historical-market-data
+    claims: one-minute stock and options bars, positioning datasets
+    must_verify:
+      - per-symbol first and last timestamp
+      - whether options fields are observed or derived
+      - availability timestamps (not just event timestamps)
+      - license terms for research use
+    status: unverified
+
+  - id: alpaca
+    url: https://docs.alpaca.markets/us/docs/historical-option-data
+    known_limits:
+      - options history begins Feb 2024
+      - free options quotes are indicative; trades delayed 15 minutes
+      - not a consolidated options feed
+    must_verify:
+      - exact options history start per symbol
+      - equity bar coverage on the free tier
+    status: unverified
+
+  - id: iex_hist
+    url: https://www.iex.io/products/market-data-connectivity
+    known_limits:
+      - DEEP is price-aggregated; order counts and individual cancellations are not inferable
+      - venue-specific, not consolidated
+    must_verify:
+      - authorization terms for historical TOPS/DEEP files
+      - whether TOPS or DEEP is needed for the book-imbalance feature tier
+    status: unverified
+
+  - id: hf_data_library
+    url: https://hfdatalibrary.com/
+    known_limits:
+      - one-minute IEX equity bars from March 2022, so under five years
+    must_verify:
+      - research-use terms
+    status: unverified
+
+  - id: onclickmedia
+    url: https://www.onclickmedia.com/
+    known_limits:
+      - simulated option minute curves are NOT observed intraday flow
+    must_verify:
+      - which series are genuine timestamped observations
+    status: unverified
+
+# Feature tiers. A family that fails the audit downgrades the tier; it is never
+# silently replaced by an unrelated signal (PRD section 06).
+feature_tiers:
+  tier_a: verified options positioning + equity book and flow on common coverage
+  tier_b: equity book and flow only, longer history
+  tier_c: options positioning only, short history

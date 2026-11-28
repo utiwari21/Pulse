@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pulse.local/schemas/quote/1.0.0.json",
+  "title": "pulse.quote",
+  "description": "Generated from schemas/event_contract.py. Do not edit by hand. Cross-field time and inference rules live in validate_event and are not expressible here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "venue",
+    "feed",
+    "channel",
+    "event_id",
+    "sequence",
+    "schema_version",
+    "event_ts",
+    "receive_ts",
+    "available_ts",
+    "ingest_ts",
+    "session_date",
+    "exchange_tz",
+    "security_id",
+    "symbol_as_of",
+    "bid_price",
+    "bid_size",
+    "ask_price",
+    "ask_size",
+    "level",
+    "update_type",
+    "gap_flag",
+    "reset_flag",
+    "source_file_sha256",
+    "coverage_tier",
+    "delayed_flag",
+    "stale_flag",
+    "inference_flag",
+    "quality_reason"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "provider identifier"
+    },
+    "venue": {
+      "type": "string",
+      "description": "reporting venue; not consolidated unless stated"
+    },
+    "feed": {
+      "type": "string"
+    },
+    "channel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event_id": {
+      "type": "string",
+      "description": "provider event identity"
+    },
+    "sequence": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "null where feed has no sequence"
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "exchange/source event time, UTC"
+    },
+    "receive_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "first byte received by Pulse, UTC"
+    },
+    "available_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "earliest time usable for a decision"
+    },
+    "ingest_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_date": {
+      "type": "string",
+      "description": "exchange session date, YYYY-MM-DD"
+    },
+    "exchange_tz": {
+      "type": "string",
+      "description": "retained so session boundaries stay reconstructable"
+    },
+    "security_id": {
+      "type": "string",
+      "description": "permanent identifier, survives symbol changes"
+    },
+    "symbol_as_of": {
+      "type": "string",
+      "description": "symbol as it stood at event_ts"
+    },
+    "corporate_action_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bid_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0.0
+    },
+    "bid_size": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "ask_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0.0
+    },
+    "ask_size": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1 = top of book"
+    },
+    "update_type": {
+      "type": "string",
+      "enum": [
+        "snapshot",
+        "increment"
+      ]
+    },
+    "order_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "order-level feeds only"
+    },
+    "gap_flag": {
+      "type": "boolean"
+    },
+    "reset_flag": {
+      "type": "boolean"
+    },
+    "source_file_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coverage_tier": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "delayed_flag": {
+      "type": "boolean"
+    },
+    "stale_flag": {
+      "type": "boolean"
+    },
+    "inference_flag": {
+      "type": "boolean",
+      "description": "true if any field was inferred, not observed"
+    },
+    "quality_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "x-dedup-key": [
+    "source_id",
+    "feed",
+    "event_id"
+  ]
+}

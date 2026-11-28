@@ -1,0 +1,9 @@
+data/raw/**
+!data/raw/.gitkeep
+data/manifests/*.csv
+__pycache__/
+*.pyc
+.venv/
+mlruns/
+.pytest_cache/
+.ruff_cache/
