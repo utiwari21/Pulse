@@ -257,6 +257,8 @@ No model is promoted on high training accuracy or one profitable period.
 | 11 | One set of versioned feature definitions for batch and stream | Training-serving skew is otherwise invisible until it is expensive |
 | 12 | Fail closed: a negative result ships as a result | The hypothesis is only falsifiable if "no" is publishable |
 | 13 | The event contract is declared once in Python and JSON Schema is generated from it | Go adapters, dbt tests and the client consume the generated copy, so a hand-maintained duplicate cannot drift |
+| 14 | One reference price definition across a label window; a midpoint at t paired with a trade print at t+15 is excluded, not blended | Mixing definitions puts the spread into the return and calls it signal |
+| 15 | Label band, horizon and freshness TTLs pre-registered in `configs/label_spec.yaml` and stamped on every row | A band chosen after seeing scores is a tuned label |
 
 Working practice: build in small batches of roughly 10% of a phase, with a
 commit and passing tests after each batch.

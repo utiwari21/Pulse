@@ -1,0 +1,34 @@
+# Pulse / R-05 label pre-registration.
+#
+# These values are fixed on training data before the final test is unsealed.
+# Changing any of them after the lock invalidates the test (R-03) and requires
+# a new untouched future window, with the original report retained.
+
+horizon_minutes: 15
+
+# Direction band. UP when r > delta, DOWN when r < -delta, FLAT otherwise.
+# A strict inequality means an exactly-delta move is FLAT.
+delta_bps: 10.0
+delta_rationale: >
+  Placeholder pending the M0 coverage audit. The band must be fixed from
+  training-fold return distributions and an economically meaningful move at a
+  15-minute horizon, never tuned against validation or test scores.
+
+# Reference price freshness. Nothing is forward-filled past these.
+quote_ttl_s: 60
+trade_ttl_s: 300
+
+reference_price:
+  preferred: midpoint of a valid two-sided quote
+  fallback: last eligible trade print, flagged as a different reference type
+  invalid: crossed quote, one-sided quote, non-positive price
+  both_ends_must_match: true
+
+exclusions:
+  - decision_outside_session
+  - exit_crosses_session_close
+  - halted_at_decision
+  - halted_at_target
+  - decision_no_reference_price
+  - target_no_reference_price
+  - reference_type_mismatch
